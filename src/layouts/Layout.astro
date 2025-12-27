@@ -1,0 +1,83 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Découvrez mon parcours avec le violon, l'art de la lutherie et un guide complet pour maîtriser l'instrument." } = Astro.props;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title} | L'Art du Violon</title>
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+  </head>
+  <body>
+    <header class="site-header" id="header">
+      <div class="header-content">
+        <a href="/" class="logo">L'Art du Violon</a>
+        <nav>
+          <ul>
+            <li><a href="/">Accueil</a></li>
+            <li><a href="/livret">Livret</a></li>
+            <li><a href="/qcm">QCM</a></li>
+            <li><a href="/apropos">À propos</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main style="padding-top: 80px;">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>&copy; {new Date().getFullYear()} Eric Mormin - L'Art du Violon</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.9;">
+          Réalisé par <a href="https://www.ekmconseils.eu/" target="_blank" rel="noopener noreferrer" style="color: var(--or-corde); text-decoration: underline;">EKMConseils</a>
+        </p>
+        <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">
+          Une pause dans la partition de la vie
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Header scroll effect
+      const header = document.getElementById('header');
+      let lastScroll = 0;
+
+      window.addEventListener('scroll', () => {
+        const currentScroll = window.pageYOffset;
+        
+        if (currentScroll > 50) {
+          header?.classList.add('scrolled');
+        } else {
+          header?.classList.remove('scrolled');
+        }
+        
+        lastScroll = currentScroll;
+      });
+    </script>
+    
+    <style is:global>
+      @import '../styles/global.css';
+    </style>
+  </body>
+</html>

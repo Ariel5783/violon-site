@@ -1,0 +1,225 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="QCM Interactifs" description="Testez vos connaissances">
+  <section style="padding: 4rem 0;">
+    <div class="container">
+      <h1 style="text-align: center; margin-bottom: 2rem;">Test Vos Connaissances</h1>
+      
+      <div id="levels" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; max-width: 900px; margin: 0 auto;">
+        <button onclick="window.startQuiz('debutant')" style="background: white; border: 2px solid #ddd; border-radius: 12px; padding: 2rem; cursor: pointer; text-align: center;">
+          <div style="font-size: 3rem; margin-bottom: 1rem;">🎻</div>
+          <h3 style="margin: 0.5rem 0; color: #333;">Débutant</h3>
+          <p style="color: #666; margin: 0;">10 questions</p>
+        </button>
+        <button onclick="window.startQuiz('intermediaire')" style="background: white; border: 2px solid #ddd; border-radius: 12px; padding: 2rem; cursor: pointer; text-align: center;">
+          <div style="font-size: 3rem; margin-bottom: 1rem;">🎼</div>
+          <h3 style="margin: 0.5rem 0; color: #333;">Intermédiaire</h3>
+          <p style="color: #666; margin: 0;">10 questions</p>
+        </button>
+        <button onclick="window.startQuiz('avance')" style="background: white; border: 2px solid #ddd; border-radius: 12px; padding: 2rem; cursor: pointer; text-align: center;">
+          <div style="font-size: 3rem; margin-bottom: 1rem;">🏆</div>
+          <h3 style="margin: 0.5rem 0; color: #333;">Avancé</h3>
+          <p style="color: #666; margin: 0;">10 questions</p>
+        </button>
+      </div>
+
+      <div id="quiz" style="display: none;">
+        <button onclick="window.goBack()" style="margin-bottom: 1rem; padding: 0.75rem 1.5rem; border: 1px solid #ddd; background: white; border-radius: 4px; cursor: pointer;">← Retour</button>
+        
+        <div style="background: #eee; height: 8px; border-radius: 4px; margin: 1rem 0;">
+          <div id="progress" style="background: linear-gradient(90deg, #B88A5F, #C9A961); height: 100%; width: 0%; transition: width 0.3s;"></div>
+        </div>
+        <p id="counter" style="text-align: center; font-weight: 600; margin: 1rem 0;"></p>
+        
+        <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin: 2rem 0;">
+          <h2 id="question" style="font-size: 1.25rem; margin-bottom: 2rem; color: #333;"></h2>
+          <div id="options" style="display: flex; flex-direction: column; gap: 1rem;"></div>
+        </div>
+        
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+          <button onclick="window.goPrev()" id="btn-prev" style="flex: 1; padding: 0.75rem; border: 1px solid #ddd; background: white; border-radius: 4px; cursor: pointer;">← Précédent</button>
+          <button onclick="window.goNext()" id="btn-next" style="flex: 1; padding: 0.75rem; border: none; background: #8B5A3C; color: white; border-radius: 4px; cursor: pointer;">Suivant →</button>
+        </div>
+      </div>
+
+      <div id="results" style="display: none;">
+        <h2 style="text-align: center;">Résultats</h2>
+        <div id="score"></div>
+        <div id="review"></div>
+        <div style="text-align: center; margin-top: 2rem;">
+          <button onclick="window.startQuiz(window.currentLevel)" style="margin-right: 1rem; padding: 0.75rem 1.5rem; border: none; background: #8B5A3C; color: white; border-radius: 4px; cursor: pointer;">Recommencer</button>
+          <button onclick="window.goBack()" style="padding: 0.75rem 1.5rem; border: 1px solid #ddd; background: white; border-radius: 4px; cursor: pointer;">Autres niveaux</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script is:inline>
+const QUIZ = {
+  debutant: [
+    {q:"Quel est le rôle principal de la colophane sur un archet ?",o:["Protéger les crins","Créer du frottement pour faire vibrer les cordes","Décorer l'archet","Rendre les crins souples"],a:1,e:"La colophane crée du frottement."},
+    {q:"Pourquoi détendre les crins de l'archet après avoir joué ?",o:["Éviter la casse","Prolonger la durée de vie","Faciliter le rangement","Améliorer le son"],a:1,e:"Prolonge la durée de vie."},
+    {q:"Quel matériau pour les archets de qualité ?",o:["Plastique","Pernambouc","Aluminium","Bambou"],a:1,e:"Le pernambouc."},
+    {q:"Comment conserver un violon non utilisé ?",o:["Endroit humide","Détendre cordes, étui sec","Suspendre au mur","Lumière directe"],a:1,e:"Détendre et ranger."},
+    {q:"Fréquence de changement des cordes ?",o:["6-12 mois","5 ans","Jamais","1 mois"],a:0,e:"Tous les 6-12 mois."},
+    {q:"Bois de la table d'harmonie ?",o:["Érable","Épicéa","Chêne","Pin"],a:1,e:"L'épicéa."},
+    {q:"Pourquoi nettoyer les cordes ?",o:["Éviter l'encrassement","Les rendre brillantes","Éviter la rouille","Meilleur glissement"],a:0,e:"Éviter l'encrassement."},
+    {q:"Avantage pernambouc vs carbone ?",o:["Moins cher","Meilleure qualité sonore","Plus léger","Aucun entretien"],a:1,e:"Meilleure qualité sonore."},
+    {q:"Crins gras : que faire ?",o:["Laver à l'eau","Remplacer ou nettoyer","Frotter colophane","Couper"],a:1,e:"Remplacer ou nettoyer."},
+    {q:"Impact violon mal accordé ?",o:["Son doux","Son faux et désagréable","Son fort","Aucun impact"],a:1,e:"Son faux."}
+  ],
+  intermediaire: [
+    {q:"Bois principaux du violon ?",o:["Chêne et pin","Épicéa et érable","Noyer et hêtre","Acajou et teck"],a:1,e:"Épicéa et érable."},
+    {q:"Pourquoi un violon fermé se détériore ?",o:["Lumière","Variations humidité/température","Poussière","Cordes détendues"],a:1,e:"Variations humidité."},
+    {q:"Différence colophane claire/foncée ?",o:["Claire humide, foncée sec","Claire électriques","Foncée douce","Pas de différence"],a:0,e:"Claire pour humide."},
+    {q:"Rôle de l'âme ?",o:["Transmettre vibrations","Décorer","Maintenir cordes","Protéger"],a:0,e:"Transmettre vibrations."},
+    {q:"Cordes boyau vs métalliques ?",o:["Plus résistantes","S'oxydent facilement","Plus chères","Jamais changer"],a:1,e:"Plus sensibles."},
+    {q:"Avantage pernambouc vs brésil ?",o:["Plus lourd","Meilleure élasticité","Moins cher","Plus facile"],a:1,e:"Meilleure élasticité."},
+    {q:"Reconnaître violon qualité ?",o:["Couleur brillante","Poids léger","Résonance équilibrée","Autocollant"],a:2,e:"Résonance équilibrée."},
+    {q:"Humidificateur en hiver ?",o:["Éviter dessèchement","Tuer bactéries","Améliorer son","Éviter rouille"],a:0,e:"Éviter dessèchement."},
+    {q:"Impact mauvaise colophane ?",o:["Son clair","Son rauque et moins précis","Son fort","Aucun"],a:1,e:"Son rauque."},
+    {q:"Pourquoi archets pernambouc chers ?",o:["Main, bois rare","Plus lourds","Faciles trouver","Toujours neufs"],a:0,e:"Bois rare."}
+  ],
+  avance: [
+    {q:"Pourquoi pernambouc meilleur ?",o:["Léger et peu coûteux","Élasticité, résistance, transmission","Facile sculpter","Résiste eau"],a:1,e:"Propriétés idéales."},
+    {q:"Impact carbone vs pernambouc ?",o:["Chaud carbone","Direct, moins harmoniques carbone","Aucune différence","Carbone meilleur"],a:1,e:"Moins harmoniques."},
+    {q:"Élément influençant résonance ?",o:["Cordes","Bois table et fond","Vernis","Manche"],a:1,e:"Le bois."},
+    {q:"Pourquoi épicéa table ?",o:["Bon marché","Léger et transmet","Résistant humidité","Facile peindre"],a:1,e:"Transmet vibrations."},
+    {q:"Avantage violons anciens ?",o:["Bois séché siècles","Moins cher","Plus léger","Aucun entretien"],a:0,e:"Séchage naturel."},
+    {q:"Influence pernambouc articulation ?",o:["Monotone","Réponse immédiate","Réduit projection","Aucun"],a:1,e:"Articulation précise."},
+    {q:"Protection CITES pernambouc ?",o:["Trop lourd","Espèce menacée","Bon marché","Interdit"],a:1,e:"Espèce protégée."},
+    {q:"Rôle chevalet ?",o:["Transmettre vibrations","Décorer","Maintenir cordes","Protéger"],a:0,e:"Transmet vibrations."},
+    {q:"Réputation violons italiens ?",o:["Neufs","Matériaux techniques uniques","Lourds","Peints rouge"],a:1,e:"Techniques exceptionnelles."},
+    {q:"Impact archet mal équilibré ?",o:["Jeu facile","Difficultés et fatigue","Améliore son","Aucun"],a:1,e:"Fatigue."}
+  ]
+};
+
+window.currentLevel = '';
+window.currentQuestion = 0;
+window.userAnswers = [];
+const LETTERS = ['A', 'B', 'C', 'D'];
+
+window.startQuiz = function(level) {
+  window.currentLevel = level;
+  window.currentQuestion = 0;
+  window.userAnswers = new Array(QUIZ[level].length).fill(null);
+  
+  document.getElementById('levels').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  document.getElementById('results').style.display = 'none';
+  
+  window.showQuestion();
+};
+
+window.showQuestion = function() {
+  const quiz = QUIZ[window.currentLevel];
+  const q = quiz[window.currentQuestion];
+  const total = quiz.length;
+  
+  document.getElementById('progress').style.width = ((window.currentQuestion + 1) / total * 100) + '%';
+  document.getElementById('counter').textContent = 'Question ' + (window.currentQuestion + 1) + ' sur ' + total;
+  document.getElementById('question').textContent = q.q;
+  
+  const container = document.getElementById('options');
+  container.innerHTML = '';
+  
+  for (let i = 0; i < q.o.length; i++) {
+    const isSelected = window.userAnswers[window.currentQuestion] === i;
+    
+    const btn = document.createElement('button');
+    btn.style.cssText = 'width: 100%; background: ' + (isSelected ? '#E8D5C4' : '#f9f9f9') + '; border: 2px solid ' + (isSelected ? '#8B5A3C' : '#ddd') + '; border-radius: 8px; padding: 1rem; cursor: pointer; display: flex; align-items: center; gap: 1rem; text-align: left; font-size: 1rem; transition: all 0.2s;';
+    btn.onclick = function() {
+      window.selectAnswer(i);
+    };
+    
+    const letter = document.createElement('span');
+    letter.style.cssText = 'width: 40px; height: 40px; border-radius: 50%; background: ' + (isSelected ? '#8B5A3C' : '#666') + '; color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem; flex-shrink: 0;';
+    letter.textContent = LETTERS[i];
+    
+    const text = document.createElement('span');
+    text.textContent = q.o[i];
+    
+    btn.appendChild(letter);
+    btn.appendChild(text);
+    container.appendChild(btn);
+  }
+  
+  document.getElementById('btn-prev').disabled = window.currentQuestion === 0;
+  document.getElementById('btn-next').textContent = window.currentQuestion === total - 1 ? 'VOIR LES RÉSULTATS' : 'SUIVANT →';
+};
+
+window.selectAnswer = function(index) {
+  window.userAnswers[window.currentQuestion] = index;
+  window.showQuestion();
+};
+
+window.goPrev = function() {
+  if (window.currentQuestion > 0) {
+    window.currentQuestion--;
+    window.showQuestion();
+  }
+};
+
+window.goNext = function() {
+  const total = QUIZ[window.currentLevel].length;
+  if (window.currentQuestion < total - 1) {
+    window.currentQuestion++;
+    window.showQuestion();
+  } else {
+    window.showResults();
+  }
+};
+
+window.showResults = function() {
+  const quiz = QUIZ[window.currentLevel];
+  let score = 0;
+  
+  for (let i = 0; i < window.userAnswers.length; i++) {
+    if (window.userAnswers[i] === quiz[i].a) {
+      score++;
+    }
+  }
+  
+  const percent = Math.round(score / quiz.length * 100);
+  let message = '';
+  if (percent === 100) message = '🏆 Parfait !';
+  else if (percent >= 80) message = '🎻 Excellent !';
+  else if (percent >= 60) message = '📚 Bien !';
+  else message = '💪 Continuez !';
+  
+  let html = '<div style="text-align:center;font-size:4rem;font-weight:700;color:#8B5A3C;margin:2rem 0;">';
+  html += score + ' / ' + quiz.length;
+  html += '</div>';
+  html += '<p style="text-align:center;font-size:1.5rem;font-weight:600;">' + message + '</p>';
+  html += '<p style="text-align:center;font-size:1.2rem;color:#666;">' + percent + '% de réussite</p>';
+  
+  document.getElementById('score').innerHTML = html;
+  
+  html = '<h3 style="margin:3rem 0 1rem;">Révision</h3>';
+  for (let i = 0; i < quiz.length; i++) {
+    const q = quiz[i];
+    const correct = window.userAnswers[i] === q.a;
+    html += '<div style="background:white;padding:1.5rem;border-radius:8px;margin:1rem 0;border-left:4px solid ' + (correct ? '#27ae60' : '#e74c3c') + ';background:' + (correct ? '#f0f9f4' : '#fef5f5') + ';">';
+    html += '<strong>' + (correct ? '✓' : '✗') + ' Question ' + (i + 1) + ':</strong> ' + q.q + '<br>';
+    html += '<em>Votre réponse: ' + LETTERS[window.userAnswers[i]] + '. ' + q.o[window.userAnswers[i]] + '</em><br>';
+    if (!correct) {
+      html += '<strong style="color:#27ae60;">Bonne réponse: ' + LETTERS[q.a] + '. ' + q.o[q.a] + '</strong><br>';
+    }
+    html += '<small style="color:#666;">' + q.e + '</small>';
+    html += '</div>';
+  }
+  
+  document.getElementById('review').innerHTML = html;
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('results').style.display = 'block';
+};
+
+window.goBack = function() {
+  document.getElementById('levels').style.display = 'grid';
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('results').style.display = 'none';
+};
+</script>

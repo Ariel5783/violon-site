@@ -1,0 +1,179 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Accueil">
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Le violon comme une pause dans ma partition</h1>
+        <p class="hero-subtitle">Une note inattendue, fragile, presque timide</p>
+        <p class="hero-description">
+          Il existe des moments où la vie, pourtant dense et en mouvement, réclame une respiration.
+          Une suspension. Un espace silencieux au milieu d'une phrase que l'on croyait continue.
+        </p>
+        <div class="cta-buttons">
+          <a href="/livret" class="btn btn-primary">Découvrir le livret</a>
+          <a href="/qcm" class="btn btn-secondary">Tester vos connaissances</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="container">
+      <div class="string-divider"></div>
+      
+      <div style="max-width: 1000px; margin: 0 auto;">
+        <h2 style="text-align: center; margin-bottom: 3rem;">Mon parcours</h2>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; margin-bottom: 3rem;">
+          <div>
+            <img 
+              src="/violon-portrait.jpg" 
+              alt="Eric Mormin avec son violon"
+              style="width: 100%; border-radius: var(--rayon); box-shadow: var(--ombre-douce);"
+            />
+          </div>
+          <div>
+            <p style="font-size: 1.1rem; line-height: 1.8;">
+              Depuis plusieurs années, j'avance au rythme de projets multiples : l'écriture, l'étude, 
+              l'enseignement, l'édition, la création numérique. Ces lignes se tressent, se répondent, 
+              et composent ce que j'appelle parfois "ma partition intérieure".
+            </p>
+            <p style="font-size: 1.1rem; line-height: 1.8; margin-top: 1rem;">
+              Mais au cœur de cette partition, il y a une note inattendue, fragile, presque timide : 
+              <strong>le violon</strong>.
+            </p>
+          </div>
+        </div>
+        
+        <div style="display: grid; gap: 2rem;">
+          <div>
+            <p style="font-size: 1.1rem; line-height: 1.8;">
+              Depuis plusieurs années, j'avance au rythme de projets multiples : l'écriture, l'étude, 
+              l'enseignement, l'édition, la création numérique. Ces lignes se tressent, se répondent, 
+              et composent ce que j'appelle parfois "ma partition intérieure".
+            </p>
+          </div>
+
+          <div>
+            <p style="font-size: 1.1rem; line-height: 1.8;">
+              Mais au cœur de cette partition, il y a une note inattendue, fragile, presque timide : 
+              <strong>le violon</strong>.
+            </p>
+          </div>
+
+          <div class="card" style="background: linear-gradient(135deg, var(--bois-clair) 0%, var(--fond-alt) 100%);">
+            <p style="font-size: 1.1rem; line-height: 1.8; font-style: italic;">
+              J'ai commencé cet apprentissage tardivement, avec maladresse, dans un mélange d'humilité 
+              et d'enthousiasme. Le son est parfois hésitant, le geste imparfait, le progrès lent. 
+              Et pourtant, c'est précisément cette lenteur qui en fait un refuge.
+            </p>
+          </div>
+
+          <div>
+            <h3>La pause : une promesse</h3>
+            <p style="font-size: 1.1rem; line-height: 1.8;">
+              En musique, une pause n'est jamais un vide. Elle est un signe, un choix, un espace où 
+              quelque chose se prépare. Elle annonce, elle contient, elle fait exister ce qui va suivre.
+            </p>
+            <p style="font-size: 1.1rem; line-height: 1.8;">
+              Le violon joue ce rôle dans ma vie. Il ne m'éloigne pas de mes projets : il les édifie. 
+              En m'obligeant à écouter, à patienter, à accepter l'inachevé, il m'enseigne une pédagogie 
+              du silence.
+            </p>
+          </div>
+
+          <div>
+            <h3>Les petites victoires</h3>
+            <p style="font-size: 1.1rem; line-height: 1.8;">
+              Ces jours-ci, je travaille les intervalles de tierce, liés par trois notes successives, 
+              sur la corde de ré et la corde de la. C'est un exercice exigeant : garder la main gauche 
+              souple, l'archet stable, et faire naître ces deux voix intérieures qui s'appellent, 
+              se répondent, s'accordent.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="string-divider" style="margin-top: 4rem;"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 style="text-align: center; margin-bottom: 3rem;">Découvrez la lutherie</h2>
+      
+      <div class="grid grid-3">
+        <div class="card">
+          <div style="font-size: 3rem; margin-bottom: 1rem;">📚</div>
+          <h3 class="card-title">Livret complet</h3>
+          <p>
+            Un guide exhaustif de la maîtrise du violon, de l'archet et de la lutherie. 
+            De l'anatomie de l'instrument aux secrets des luthiers italiens.
+          </p>
+          <a href="/livret" class="btn btn-primary" style="margin-top: 1rem; display: inline-block;">
+            Consulter le livret
+          </a>
+        </div>
+
+        <div class="card">
+          <div style="font-size: 3rem; margin-bottom: 1rem;">✏️</div>
+          <h3 class="card-title">QCM interactifs</h3>
+          <p>
+            Testez vos connaissances avec des questionnaires adaptés à tous les niveaux : 
+            débutant, intermédiaire et expert.
+          </p>
+          <a href="/qcm" class="btn btn-primary" style="margin-top: 1rem; display: inline-block;">
+            Faire un QCM
+          </a>
+        </div>
+
+        <div class="card">
+          <div style="font-size: 3rem; margin-bottom: 1rem;">🎻</div>
+          <h3 class="card-title">À propos</h3>
+          <p>
+            Découvrez mon parcours, de la rencontre avec le luthier parisien à la révélation 
+            sur l'entretien de l'instrument.
+          </p>
+          <a href="/apropos" class="btn btn-primary" style="margin-top: 1rem; display: inline-block;">
+            En savoir plus
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt" style="padding: 4rem 0;">
+    <div class="container" style="text-align: center;">
+      <h2 style="margin-bottom: 2rem;">Une citation</h2>
+      <blockquote style="
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.5rem;
+        font-style: italic;
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 2rem;
+        border-left: 3px solid var(--or-corde);
+        background: var(--fond);
+      ">
+        "Dans ce silence entre deux notes, l'esprit se repose et le cœur parle."
+      </blockquote>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* Styles spécifiques à la page d'accueil */
+  blockquote {
+    line-height: 1.6;
+    color: var(--gris-graphite);
+  }
+
+  @media (max-width: 768px) {
+    .section-alt > .container > div > div:first-of-type {
+      grid-template-columns: 1fr !important;
+    }
+  }
+</style>

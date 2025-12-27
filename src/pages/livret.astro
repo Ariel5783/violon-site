@@ -1,0 +1,428 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Livret complet" description="Guide exhaustif de la maîtrise du violon, de l'archet et de la lutherie">
+  <section style="padding: 4rem 0;">
+    <div class="container">
+      <h1 style="text-align: center; margin-bottom: 2rem;">Livret de Cours Complet</h1>
+      <p style="text-align: center; font-size: 1.2rem; font-family: 'Cormorant Garamond', serif; font-style: italic; margin-bottom: 4rem; color: var(--gris-graphite);">
+        Maîtrise du Violon, de l'Archet et de la Lutherie
+      </p>
+
+      <div class="livret-content">
+        <div class="table-of-contents card">
+          <h2>Table des matières</h2>
+          <nav>
+            <ul style="list-style: none; padding: 0;">
+              <li><a href="#anatomie">1. Anatomie et Matériaux du Violon</a></li>
+              <li><a href="#archet">2. L'Archet : Science des Matériaux</a></li>
+              <li><a href="#acoustique">3. Acoustique et Évaluation</a></li>
+              <li><a href="#entretien">4. Entretien et Conservation</a></li>
+              <li><a href="#glossaire">5. Glossaire</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <section id="anatomie" class="chapter">
+          <h2>1. Anatomie et Matériaux du Violon</h2>
+          <p>Le violon est une machine acoustique dont la sonorité dépend de l'équilibre parfait entre ses composants.</p>
+
+          <h3>1.1 Bois de la Caisse de Résonance</h3>
+          <div class="info-box">
+            <p><strong>Épicéa (Picea abies)</strong> - Table d'harmonie</p>
+            <ul>
+              <li>Rôle : Le "haut-parleur" qui capte et amplifie les sons</li>
+              <li>Densité : 400-450 kg/m³</li>
+              <li>Vitesse du son : 5000 m/s</li>
+              <li>Épaisseur : 2.5-3.2 mm</li>
+            </ul>
+          </div>
+
+          <div class="info-box">
+            <p><strong>Érable (Acer pseudoplatanus)</strong> - Fond et éclisses</p>
+            <ul>
+              <li>Rôle : Le "réflecteur" qui renvoie les ondes sonores</li>
+              <li>Densité : 600-650 kg/m³</li>
+              <li>Contribue aux harmoniques aiguës (500-1500 Hz)</li>
+            </ul>
+          </div>
+
+          <h3>1.2 Composants Acoustiques</h3>
+          <div class="component-grid">
+            <div class="card">
+              <h4>🎯 L'Âme (Soundpost)</h4>
+              <p>Tige d'épicéa (2-3g) entre table et fond</p>
+              <p><strong>Fonction :</strong> Transmettre les vibrations, renforcer les fréquences graves (200-500 Hz)</p>
+            </div>
+
+            <div class="card">
+              <h4>🌉 Le Chevalet</h4>
+              <p>Érable dur (0.75 g/cm³)</p>
+              <p><strong>Fonction :</strong> Transmettre 60% de l'énergie vibratoire des cordes à la table</p>
+            </div>
+          </div>
+
+          <h3>1.3 Les Cordes</h3>
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Stabilité d'accord</th>
+                <th>Durée de vie</th>
+                <th>Sonorité</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Boyau</strong></td>
+                <td>±10 cents/jour</td>
+                <td>3-6 mois</td>
+                <td>Harmoniques riches</td>
+              </tr>
+              <tr>
+                <td><strong>Synthétique</strong></td>
+                <td>±5 cents/jour</td>
+                <td>6-12 mois</td>
+                <td>Équilibré</td>
+              </tr>
+              <tr>
+                <td><strong>Métal</strong></td>
+                <td>±2 cents/jour</td>
+                <td>12-24 mois</td>
+                <td>Fondamental fort</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="note">
+            <strong>⚠️ Règle d'entretien :</strong> Changer les cordes tous les 6 à 12 mois, même en cas d'utilisation modérée.
+          </div>
+        </section>
+
+        <div class="string-divider"></div>
+
+        <section id="archet" class="chapter">
+          <h2>2. L'Archet : Science des Matériaux et Entretien</h2>
+          <p>L'archet est l'âme du son du violon. Le mécanisme de frottement sur la corde est appelé <strong>"stick-slip"</strong> (adhérence-glissement).</p>
+
+          <h3>2.1 Le Pernambouc : Propriétés Physiques</h3>
+          <div class="highlight-box">
+            <p>Le <strong>Pernambouc (Caesalpinia echinata)</strong> est le bois le plus prisé pour sa combinaison unique d'élasticité et de rigidité.</p>
+            <ul>
+              <li><strong>Module d'Young :</strong> 22-24 GPa (rigide mais flexible)</li>
+              <li><strong>Coefficient d'Amortissement :</strong> 0.015 (faible perte d'énergie)</li>
+              <li><strong>Densité :</strong> 1.25 g/cm³</li>
+              <li><strong>Transmission :</strong> 92% de l'énergie vibratoire</li>
+            </ul>
+          </div>
+
+          <h3>2.2 Comparaison : Pernambouc vs Carbone</h3>
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Caractéristique</th>
+                <th>Pernambouc</th>
+                <th>Carbone</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Timbre</strong></td>
+                <td>Son chaud, riche en harmoniques</td>
+                <td>Son direct, harmoniques atténuées</td>
+              </tr>
+              <tr>
+                <td><strong>Module d'Young</strong></td>
+                <td>22-24 GPa</td>
+                <td>30-50 GPa</td>
+              </tr>
+              <tr>
+                <td><strong>Prix</strong></td>
+                <td>Très élevé (bois protégé CITES)</td>
+                <td>Abordable</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>2.3 Colophane et Adhérence</h3>
+          <div class="info-box">
+            <p><strong>La colophane</strong> augmente le frottement entre les crins et les cordes.</p>
+            <ul>
+              <li><strong>Claire (douce) :</strong> Pour climat humide (≥60% HR)</li>
+              <li><strong>Foncée (dure) :</strong> Pour climat sec (≤40% HR)</li>
+            </ul>
+            <p class="note">⚠️ Une colophane de mauvaise qualité rend le son rauque et moins précis.</p>
+          </div>
+        </section>
+
+        <div class="string-divider"></div>
+
+        <section id="acoustique" class="chapter">
+          <h2>3. Acoustique et Évaluation de la Qualité</h2>
+
+          <h3>3.1 Principes de Résonance</h3>
+          <div class="info-box">
+            <p>La table d'harmonie présente <strong>15-20 modes de vibration</strong> entre 100 et 5000 Hz.</p>
+            <ul>
+              <li><strong>Table (épicéa) :</strong> 280-320 Hz</li>
+              <li><strong>Fond (érable) :</strong> 180-220 Hz</li>
+            </ul>
+          </div>
+
+          <h3>3.2 Critères d'Évaluation</h3>
+          <div class="highlight-box">
+            <h4>Test du Sustain</h4>
+            <p>Pour un violon de qualité professionnelle, le son doit persister <strong>≥ 4 secondes</strong> après l'arrêt du jeu.</p>
+          </div>
+
+          <div class="card">
+            <h4>Test ABC/HR (Protocole d'écoute)</h4>
+            <ul>
+              <li><strong>A :</strong> Netteté de l'Attaque</li>
+              <li><strong>B :</strong> équilibre entre cordes</li>
+              <li><strong>C :</strong> Définition des Harmoniques</li>
+              <li><strong>H :</strong> Richesse du Spectre</li>
+              <li><strong>R :</strong> Sensibilité aux Nuances</li>
+            </ul>
+          </div>
+
+          <h3>3.3 Techniques de Lutherie Historique</h3>
+          <div class="info-box">
+            <p><strong>Stradivarius :</strong> Le traitement chimique du bois réduisait de 30% l'hémicellulose, augmentant la rigidité et créant un Facteur de Qualité (Q) de 80-120.</p>
+            <p><strong>Vernis :</strong> Doit être extrêmement fin (0.1-0.3 mm). S'il est trop épais, il étouffé les vibrations.</p>
+          </div>
+        </section>
+
+        <div class="string-divider"></div>
+
+        <section id="entretien" class="chapter">
+          <h2>4. Entretien et Conservation du Violon</h2>
+
+          <h3>4.1 La Maîtrise de l'Hygrométrie</h3>
+          <div class="warning-box">
+            <h4>⚠️ L'eau est le premier ennemi du violon</h4>
+            <p><strong>Plage idéale :</strong> 45-55% HR (Humidité Relative)</p>
+            <ul>
+              <li><strong>Danger sécheresse (≤40% HR) :</strong> Fissuration du bois, décollage des assemblages</li>
+              <li><strong>Danger humidité (>60% HR) :</strong> Déformation de la table, moisissures</li>
+              <li><strong>Seuil critique :</strong> Variation >10% HR/jour → stress dimensionnel majeur</li>
+            </ul>
+          </div>
+
+          <h3>4.2 Maintenance</h3>
+          <div class="checklist">
+            <h4>✓ Quotidien</h4>
+            <ul>
+              <li><strong>Détendre les crins de l'archet</strong> après avoir joué (IMPÉRATIF)</li>
+              <li>Nettoyer les cordes avec un chiffon microfibre</li>
+            </ul>
+
+            <h4>✓ Mensuel</h4>
+            <ul>
+              <li>Vérifier la tension des cordes (440 Hz pour le La)</li>
+              <li>Contrôler l'humidité de l'étui (hygromètre)</li>
+              <li>Inspecter le chevalet</li>
+              <li>Lubrifier les chevilles avec du graphite</li>
+              <li>Vérifier l'état des crins</li>
+            </ul>
+          </div>
+
+          <h3>4.3 Réglementation CITES</h3>
+          <div class="info-box">
+            <p>Le Pernambouc est classé <strong>CITES Annexe II</strong> depuis 2007.</p>
+            <p>Le transport international des archets exige un <strong>certificat de traçabilité</strong> pour passer les douanes.</p>
+          </div>
+        </section>
+
+        <div class="string-divider"></div>
+
+        <section id="glossaire" class="chapter">
+          <h2>5. Glossaire</h2>
+          <div class="glossary">
+            <div class="glossary-item">
+              <h4>Âme (Soundpost)</h4>
+              <p>Le "pilier" qui soutient la table et transmet le son au fond.</p>
+            </div>
+            <div class="glossary-item">
+              <h4>Cambrure</h4>
+              <p>La courbe de l'archet ; elle doit être détendue après usage.</p>
+            </div>
+            <div class="glossary-item">
+              <h4>Chevalet</h4>
+              <p>Le petit "pont" en bois qui maintient les cordes et transfère les vibrations à la table.</p>
+            </div>
+            <div class="glossary-item">
+              <h4>Colophane</h4>
+              <p>La résine que l'on frotte sur les crins pour les rendre collants (adhérence).</p>
+            </div>
+            <div class="glossary-item">
+              <h4>Harmoniques</h4>
+              <p>Les "sous-sons" qui donnent la couleur et la richesse au timbre.</p>
+            </div>
+            <div class="glossary-item">
+              <h4>Pernambouc</h4>
+              <p>Le meilleur bois pour les archets, très élastique et très cher.</p>
+            </div>
+            <div class="glossary-item">
+              <h4>Stick-slip</h4>
+              <p>Le mécanisme d'accroche/glissement des crins sur la corde.</p>
+            </div>
+          </div>
+        </section>
+
+        <div style="text-align: center; margin: 4rem 0;">
+          <a href="/qcm" class="btn btn-primary">Tester vos connaissances</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .livret-content {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .chapter {
+    margin-bottom: 4rem;
+  }
+
+  .chapter h2 {
+    color: var(--bois-fonce);
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--or-corde);
+  }
+
+  .chapter h3 {
+    color: var(--gris-graphite);
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .table-of-contents {
+    margin-bottom: 3rem;
+  }
+
+  .table-of-contents ul li {
+    margin: 0.75rem 0;
+  }
+
+  .table-of-contents a {
+    color: var(--gris-graphite);
+    font-weight: 500;
+  }
+
+  .table-of-contents a:hover {
+    color: var(--bois-fonce);
+  }
+
+  .info-box, .highlight-box, .warning-box {
+    padding: 1.5rem;
+    border-radius: var(--rayon);
+    margin: 1.5rem 0;
+  }
+
+  .info-box {
+    background: linear-gradient(135deg, var(--fond-alt), var(--bois-clair));
+    border-left: 4px solid var(--bois-moyen);
+  }
+
+  .highlight-box {
+    background: linear-gradient(135deg, #FFF9F0, var(--fond-alt));
+    border-left: 4px solid var(--or-corde);
+  }
+
+  .warning-box {
+    background: linear-gradient(135deg, #FFF5F5, var(--fond-alt));
+    border-left: 4px solid var(--cuivre);
+  }
+
+  .note {
+    background: var(--fond);
+    padding: 1rem;
+    border-radius: var(--rayon);
+    margin-top: 1rem;
+    font-size: 0.95rem;
+  }
+
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    background: var(--fond-alt);
+    border-radius: var(--rayon);
+    overflow: hidden;
+    box-shadow: var(--ombre-douce);
+  }
+
+  .comparison-table th {
+    background: var(--bois-fonce);
+    color: var(--fond);
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+  }
+
+  .comparison-table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--gris-clair);
+  }
+
+  .comparison-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .comparison-table tr:nth-child(even) {
+    background: var(--fond);
+  }
+
+  .component-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+  }
+
+  .checklist h4 {
+    color: var(--bois-fonce);
+    margin-bottom: 0.5rem;
+  }
+
+  .checklist ul {
+    margin-bottom: 1.5rem;
+  }
+
+  .checklist li {
+    margin: 0.5rem 0;
+  }
+
+  .glossary {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .glossary-item {
+    background: var(--fond-alt);
+    padding: 1rem;
+    border-radius: var(--rayon);
+    border-left: 3px solid var(--or-corde);
+  }
+
+  .glossary-item h4 {
+    color: var(--bois-fonce);
+    margin-bottom: 0.5rem;
+  }
+
+  .glossary-item p {
+    margin: 0;
+    color: var(--gris-graphite);
+  }
+
+  @media (max-width: 768px) {
+    .table-of-contents {
+      position: static;
+    }
+  }
+</style>

@@ -1,0 +1,425 @@
+/* Palette inspirée de la lutherie */
+:root {
+  /* Couleurs de bois et vernis */
+  --bois-clair: #E8D5C4;
+  --bois-moyen: #B88A5F;
+  --bois-fonce: #8B5A3C;
+  --vernis-ambre: #D4A574;
+  
+  /* Tons sombres et élégants */
+  --noir-violon: #1A1613;
+  --gris-graphite: #4A4640;
+  --gris-clair: #E5E1DD;
+  
+  /* Accents métalliques */
+  --or-corde: #C9A961;
+  --cuivre: #B87333;
+  
+  /* Fond */
+  --fond: #FAF8F5;
+  --fond-alt: #FFF;
+  
+  /* Texte */
+  --texte-principal: var(--noir-violon);
+  --texte-secondaire: var(--gris-graphite);
+  
+  /* Espacements */
+  --espace-xs: 0.5rem;
+  --espace-sm: 1rem;
+  --espace-md: 2rem;
+  --espace-lg: 4rem;
+  --espace-xl: 6rem;
+  
+  /* Bordures et ombres */
+  --rayon: 2px;
+  --ombre-douce: 0 4px 20px rgba(26, 22, 19, 0.08);
+  --ombre-elevee: 0 8px 40px rgba(26, 22, 19, 0.12);
+}
+
+/* Imports de polices Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+/* Reset et styles de base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--texte-principal);
+  background: var(--fond);
+  overflow-x: hidden;
+}
+
+/* Typographie */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: var(--espace-sm);
+  color: var(--noir-violon);
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 600;
+}
+
+h3 {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+h4 {
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+p {
+  margin-bottom: var(--espace-sm);
+  max-width: 70ch;
+}
+
+a {
+  color: var(--bois-fonce);
+  text-decoration: none;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--or-corde);
+}
+
+a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--or-corde);
+  transition: width 0.3s ease;
+}
+
+a:hover::after {
+  width: 100%;
+}
+
+/* Container principal */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--espace-md);
+}
+
+/* Header */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(250, 248, 245, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--gris-clair);
+  transition: all 0.3s ease;
+}
+
+.site-header.scrolled {
+  box-shadow: var(--ombre-douce);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--espace-sm) var(--espace-md);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--noir-violon);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo::before {
+  content: '🎻';
+  font-size: 1.75rem;
+}
+
+nav ul {
+  display: flex;
+  gap: var(--espace-md);
+  list-style: none;
+}
+
+nav a {
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 0.5rem 0;
+}
+
+/* Sections */
+section {
+  padding: var(--espace-xl) 0;
+  position: relative;
+}
+
+/* Hero section */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--fond) 0%, var(--bois-clair) 100%);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -10%;
+  width: 60%;
+  height: 100%;
+  background: url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 50 Q 25 30, 50 50 T 100 50' stroke='%23B88A5F' fill='none' opacity='0.1'/%3E%3C/svg%3E") repeat;
+  animation: wave 20s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes wave {
+  from { background-position: 0 0; }
+  to { background-position: 100px 0; }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+}
+
+.hero h1 {
+  margin-bottom: var(--espace-md);
+  animation: fadeInUp 1s ease-out;
+}
+
+.hero-subtitle {
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  color: var(--texte-secondaire);
+  margin-bottom: var(--espace-md);
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  animation: fadeInUp 1s ease-out 0.2s both;
+}
+
+.hero-description {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: var(--espace-lg);
+  animation: fadeInUp 1s ease-out 0.4s both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Boutons */
+.btn {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: var(--rayon);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--noir-violon);
+  color: var(--fond);
+  box-shadow: var(--ombre-douce);
+}
+
+.btn-primary:hover {
+  background: var(--bois-fonce);
+  color: var(--fond);
+  transform: translateY(-2px);
+  box-shadow: var(--ombre-elevee);
+}
+
+.btn-primary::after {
+  display: none;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--noir-violon);
+  border: 2px solid var(--noir-violon);
+}
+
+.btn-secondary:hover {
+  background: var(--noir-violon);
+  color: var(--fond);
+  transform: translateY(-2px);
+}
+
+.btn-secondary::after {
+  display: none;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: var(--espace-sm);
+  flex-wrap: wrap;
+  animation: fadeInUp 1s ease-out 0.6s both;
+}
+
+/* Cards */
+.card {
+  background: var(--fond-alt);
+  border-radius: var(--rayon);
+  padding: var(--espace-md);
+  box-shadow: var(--ombre-douce);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ombre-elevee);
+}
+
+.card-title {
+  font-size: 1.75rem;
+  margin-bottom: var(--espace-sm);
+  color: var(--bois-fonce);
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  gap: var(--espace-md);
+}
+
+.grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.grid-3 {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+/* Section avec fond alterné */
+.section-alt {
+  background: var(--fond-alt);
+}
+
+/* Divider avec motif de corde */
+.string-divider {
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    var(--or-corde) 50%, 
+    transparent 100%);
+  margin: var(--espace-lg) 0;
+  position: relative;
+}
+
+.string-divider::before,
+.string-divider::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--or-corde);
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.string-divider::before { left: 0; }
+.string-divider::after { right: 0; }
+
+/* Footer */
+.site-footer {
+  background: var(--noir-violon);
+  color: var(--gris-clair);
+  padding: var(--espace-lg) var(--espace-md);
+  text-align: center;
+}
+
+.site-footer a {
+  color: var(--or-corde);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  :root {
+    --espace-md: 1.5rem;
+    --espace-lg: 3rem;
+    --espace-xl: 4rem;
+  }
+  
+  nav ul {
+    gap: var(--espace-sm);
+  }
+  
+  .cta-buttons {
+    flex-direction: column;
+  }
+  
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* Scrollbar personnalisée */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--fond);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bois-moyen);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--bois-fonce);
+}
